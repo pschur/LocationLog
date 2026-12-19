@@ -8,6 +8,7 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("allowTimeEditing") private var allowTimeEditing = false
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -36,6 +37,15 @@ struct AboutView: View {
                     }
                     .padding(.vertical, 16)
                     .listRowBackground(Color.clear)
+                }
+
+                // Settings
+                Section {
+                    Toggle("Zeiten bearbeiten", isOn: $allowTimeEditing)
+                } header: {
+                    Text("Einstellungen")
+                } footer: {
+                    Text("Erlaubt es, Ankunft und Abfahrt eines Eintrags nachträglich zu ändern, zum Beispiel wenn eine Abfahrt nicht erkannt wurde.")
                 }
 
                 // Legal

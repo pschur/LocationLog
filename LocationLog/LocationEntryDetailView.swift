@@ -11,6 +11,7 @@ import CoreLocation
 /// Detail page for a single entry: map, "open in Apple Maps" and a free-text note.
 struct LocationEntryDetailView: View {
     @Bindable var entry: LocationEntry
+    @AppStorage("allowTimeEditing") private var allowTimeEditing = false
 
     var body: some View {
         List {
@@ -38,13 +39,17 @@ struct LocationEntryDetailView: View {
             Section("Aufenthalt") {
                 Text(entry.displayTitle)
                     .font(.subheadline).fontWeight(.medium)
-                if let arrival = entry.arrivalDate {
-                    LabeledContent("Ankunft", value: arrival.formatted(date: .abbreviated, time: .shortened))
-                }
-                if let departure = entry.departureDate {
-                    LabeledContent("Abfahrt", value: departure.formatted(date: .abbreviated, time: .shortened))
-                } else if entry.isOngoing {
-                    LabeledContent("Abfahrt", value: "Laufend")
+                if allowTimeEditing {
+                    editableTimes
+                } else {
+                    if let arrival = entry.arrivalDate {
+                        LabeledContent("Ankunft", value: arrival.formatted(date: .abbreviated, time: .shortened))
+                    }
+                    if let departure = entry.departureDate {
+                        LabeledContent("Abfahrt", value: departure.formatted(date: .abbreviated, time: .shortened))
+                    } else if entry.isOngoing {
+                        LabeledContent("Abfahrt", value: "Laufend")
+                    }
                 }
                 if let duration = entry.formattedDuration {
                     LabeledContent("Dauer", value: duration)
@@ -58,6 +63,51 @@ struct LocationEntryDetailView: View {
         }
         .navigationTitle("Eintrag")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    // MARK: - Time editing
+
+    @ViewBuilder
+    private var editableTimes: some View {
+        DatePicker(
+            "Ankunft",
+            selection: arrivalBinding,
+            in: Date.distantPast...min(entry.departureDate ?? Date(), Date())
+        )
+
+        if entry.departureDate != nil {
+            DatePicker(
+                "Abfahrt",
+                selection: departureBinding,
+                in: (entry.arrivalDate ?? Date.distantPast)...max(Date(), entry.departureDate ?? Date())
+            )
+            Button("Abfahrt entfernen", role: .destructive) {
+                entry.departureDate = nil
+                entry.isOngoing = true
+            }
+        } else {
+            Button("Abfahrt nachtragen") {
+                entry.departureDate = max(Date(), entry.arrivalDate ?? Date())
+                entry.isOngoing = false
+            }
+        }
+    }
+
+    private var arrivalBinding: Binding<Date> {
+        Binding(
+            get: { entry.arrivalDate ?? Date() },
+            set: { entry.arrivalDate = $0 }
+        )
+    }
+
+    private var departureBinding: Binding<Date> {
+        Binding(
+            get: { entry.departureDate ?? Date() },
+            set: {
+                entry.departureDate = $0
+                entry.isOngoing = false
+            }
+        )
     }
 
     private var region: MKCoordinateRegion {
