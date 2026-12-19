@@ -8,10 +8,29 @@ import SwiftData
 import MapKit
 import CoreLocation
 
+/// Which app is used when an entry's location is opened outside of the in-app map preview.
+enum MapsApp: String, CaseIterable, Identifiable {
+    case apple
+    case google
+
+    static let storageKey = "mapsApp"
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .apple: "Apple Karten"
+        case .google: "Google Maps"
+        }
+    }
+}
+
 /// Detail page for a single entry: map, "open in Apple Maps" and a free-text note.
 struct LocationEntryDetailView: View {
     @Bindable var entry: LocationEntry
     @AppStorage("allowTimeEditing") private var allowTimeEditing = false
+    @AppStorage(MapsApp.storageKey) private var mapsApp: MapsApp = .apple
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         List {
@@ -32,7 +51,7 @@ struct LocationEntryDetailView: View {
                 Button {
                     openInMaps()
                 } label: {
-                    Label("In Apple Maps öffnen", systemImage: "map")
+                    Label("In \(mapsApp.title) öffnen", systemImage: "map")
                 }
             }
 
@@ -127,6 +146,30 @@ struct LocationEntryDetailView: View {
     }
 
     private func openInMaps() {
+        switch mapsApp {
+        case .apple: openInAppleMaps()
+        case .google: openInGoogleMaps()
+        }
+    }
+
+    /// Universal link: opens the Google Maps app if installed, otherwise the browser.
+    /// Searches by address when known (so the place name is found), else by coordinates.
+    private func openInGoogleMaps() {
+        let query: String
+        if let address = entry.address, !address.isEmpty {
+            query = address
+        } else {
+            query = "\(entry.latitude),\(entry.longitude)"
+        }
+        var components = URLComponents(string: "https://www.google.com/maps/search/")
+        components?.queryItems = [
+            URLQueryItem(name: "api", value: "1"),
+            URLQueryItem(name: "query", value: query)
+        ]
+        if let url = components?.url { openURL(url) }
+    }
+
+    private func openInAppleMaps() {
         let location = CLLocation(latitude: entry.latitude, longitude: entry.longitude)
         let item = MKMapItem(location: location, address: nil)
         item.name = entry.address ?? "Location Log"

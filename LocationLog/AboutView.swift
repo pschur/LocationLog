@@ -9,6 +9,7 @@ import SwiftUI
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("allowTimeEditing") private var allowTimeEditing = false
+    @AppStorage(MapsApp.storageKey) private var mapsApp: MapsApp = .apple
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -42,10 +43,15 @@ struct AboutView: View {
                 // Settings
                 Section {
                     Toggle("Zeiten bearbeiten", isOn: $allowTimeEditing)
+                    Picker("Karte öffnen in", selection: $mapsApp) {
+                        ForEach(MapsApp.allCases) { app in
+                            Text(app.title).tag(app)
+                        }
+                    }
                 } header: {
                     Text("Einstellungen")
                 } footer: {
-                    Text("Erlaubt es, Ankunft und Abfahrt eines Eintrags nachträglich zu ändern, zum Beispiel wenn eine Abfahrt nicht erkannt wurde.")
+                    Text("Erlaubt es, Ankunft und Abfahrt eines Eintrags nachträglich zu ändern, zum Beispiel wenn eine Abfahrt nicht erkannt wurde. Die Kartenvorschau nutzt immer Apple Karten.")
                 }
 
                 // Legal
