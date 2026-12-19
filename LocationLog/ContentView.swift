@@ -150,6 +150,13 @@ struct ContentView: View {
                     Label("Abfahrt simulieren", systemImage: "arrow.up.to.line")
                 }
             }
+            Section("Testdaten") {
+                Button {
+                    logger.importSampleData()
+                } label: {
+                    Label("Beispiel-Log importieren", systemImage: "square.and.arrow.down")
+                }
+            }
             Section {
                 Button(role: .destructive) {
                     logger.clearAllEntries()
