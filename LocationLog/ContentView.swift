@@ -203,6 +203,12 @@ struct LocationEntryRow: View {
                     .font(.subheadline).fontWeight(.medium)
                     .lineLimit(2)
                 Spacer(minLength: 8)
+                if let note = entry.note, !note.isEmpty {
+                    Image(systemName: "note.text")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Hat eine Bemerkung")
+                }
                 if entry.isOngoing {
                     Text("Laufend")
                         .font(.caption2).fontWeight(.semibold)
@@ -227,12 +233,6 @@ struct LocationEntryRow: View {
                     Label(dur, systemImage: "clock")
                         .font(.caption).foregroundStyle(.secondary)
                 }
-            }
-            if let note = entry.note, !note.isEmpty {
-                Text(note)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
             }
         }
         .padding(.vertical, 2)
