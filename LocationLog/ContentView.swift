@@ -44,7 +44,11 @@ struct ContentView: View {
                     ForEach(entriesByDay, id: \.day) { group in
                         Section {
                             ForEach(group.entries) { entry in
-                                LocationEntryRow(entry: entry)
+                                NavigationLink {
+                                    LocationEntryDetailView(entry: entry)
+                                } label: {
+                                    LocationEntryRow(entry: entry)
+                                }
                             }
                             .onDelete { offsets in
                                 deleteEntries(offsets, from: group.entries)
@@ -223,6 +227,12 @@ struct LocationEntryRow: View {
                     Label(dur, systemImage: "clock")
                         .font(.caption).foregroundStyle(.secondary)
                 }
+            }
+            if let note = entry.note, !note.isEmpty {
+                Text(note)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
         }
         .padding(.vertical, 2)

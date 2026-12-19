@@ -21,6 +21,8 @@ final class LocationEntry {
     var address: String?
     /// True while the visit has not ended yet (departure not yet recorded).
     var isOngoing: Bool = true
+    /// Optional free-text note added by the user.
+    var note: String?
 
     init(
         arrivalDate: Date? = nil,
@@ -29,7 +31,8 @@ final class LocationEntry {
         longitude: Double = 0.0,
         horizontalAccuracy: Double = 0.0,
         address: String? = nil,
-        isOngoing: Bool = true
+        isOngoing: Bool = true,
+        note: String? = nil
     ) {
         self.id = UUID()
         self.arrivalDate = arrivalDate
@@ -39,6 +42,7 @@ final class LocationEntry {
         self.horizontalAccuracy = horizontalAccuracy
         self.address = address
         self.isOngoing = isOngoing
+        self.note = note
     }
 
     // MARK: – Derived helpers (computed, not persisted)
