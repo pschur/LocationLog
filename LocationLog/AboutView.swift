@@ -6,6 +6,9 @@
 
 import SwiftUI
 
+/// Public privacy policy (rendered Markdown from the repository).
+private let privacyPolicyURL = URL(string: "https://github.com/pschur/LocationLog/blob/main/datenschutz.md")!
+
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("allowTimeEditing") private var allowTimeEditing = false
@@ -56,10 +59,14 @@ struct AboutView: View {
 
                 // Legal
                 Section {
-                    NavigationLink {
-                        PrivacyNoteView()
-                    } label: {
-                        Label("Datenschutzhinweis", systemImage: "lock.shield")
+                    Link(destination: privacyPolicyURL) {
+                        HStack {
+                            Label("Datenschutzerklärung", systemImage: "lock.shield")
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 } header: {
                     Text("Rechtliches")
@@ -73,34 +80,6 @@ struct AboutView: View {
                 }
             }
         }
-    }
-}
-
-// MARK: - Privacy Note
-
-private struct PrivacyNoteView: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Datenschutzhinweis")
-                    .font(.title2).fontWeight(.bold)
-
-                Text("""
-                Location Log speichert Standortdaten ausschliesslich lokal auf deinem Gerät und in deinem privaten iCloud-Bereich (CloudKit, nur für dich zugänglich).
-
-                Die Daten werden niemals an externe Server oder Dritte weitergegeben.
-
-                Die App verwendet Apples Core Location (CLVisit-Monitoring), um Aufenthalte zu erkennen. Dabei werden keine Rohdaten an Apple oder den Entwickler uebertragen – die Verarbeitung findet vollstaendig auf deinem Geraet statt.
-
-                Du kannst den Standortzugriff jederzeit in den iOS-Einstellungen entziehen oder alle gespeicherten Eintraege in der App löschen.
-                """)
-                .font(.body)
-                .foregroundStyle(.primary)
-            }
-            .padding()
-        }
-        .navigationTitle("Datenschutz")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
