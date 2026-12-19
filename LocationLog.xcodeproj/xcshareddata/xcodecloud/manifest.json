@@ -1,0 +1,9 @@
+{
+  "id" : "27df1c4b-7760-418b-814a-3e56e14eed53",
+  "targets" : [
+    {
+      "id" : "f7434666-fd3c-492e-b5de-9bc9af4dc3bd",
+      "name" : "LocationLog"
+    }
+  ]
+}
