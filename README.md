@@ -91,3 +91,11 @@ Im Release-Build ist das Menü nicht enthalten.
 ## Datenschutz
 
 Alle Daten bleiben auf dem Gerät und im privaten iCloud-Bereich der Nutzerin oder des Nutzers. Details stehen in der [Datenschutzerklärung](datenschutz.md).
+
+## Lizenz
+
+Copyright (C) 2026 Paul Schur
+
+Location Log ist freie Software und steht unter der **GNU General Public License, Version 3** (GPL-3.0). Den vollständigen Text findest du in der Datei [`LICENSE`](LICENSE).
+
+Kurz gesagt: Du darfst den Code nutzen, ändern und weitergeben. Wer eine veränderte oder unveränderte Version weitergibt, muss sie ebenfalls unter der GPL-3.0 veröffentlichen und den Quellcode bereitstellen. Eine Weitergabe als Closed-Source-Programm ist nicht erlaubt. Das ist keine Rechtsberatung, maßgeblich ist der Lizenztext.
