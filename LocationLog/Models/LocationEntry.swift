@@ -23,6 +23,10 @@ final class LocationEntry {
     var isOngoing: Bool = true
     /// Optional free-text note added by the user.
     var note: String?
+    /// Identifier of the device that recorded this entry (nil for entries from before 1.1).
+    var deviceID: String?
+    /// Name of that device at the time of recording.
+    var deviceName: String?
 
     init(
         arrivalDate: Date? = nil,
@@ -32,7 +36,9 @@ final class LocationEntry {
         horizontalAccuracy: Double = 0.0,
         address: String? = nil,
         isOngoing: Bool = true,
-        note: String? = nil
+        note: String? = nil,
+        deviceID: String? = nil,
+        deviceName: String? = nil
     ) {
         self.id = UUID()
         self.arrivalDate = arrivalDate
@@ -43,6 +49,8 @@ final class LocationEntry {
         self.address = address
         self.isOngoing = isOngoing
         self.note = note
+        self.deviceID = deviceID
+        self.deviceName = deviceName
     }
 
     // MARK: – Derived helpers (computed, not persisted)

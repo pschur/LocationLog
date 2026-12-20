@@ -10,6 +10,16 @@
 		A58E0B5B30435D2C0011BD7C /* CloudKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A58E0B5930435D280011BD7C /* CloudKit.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A58E0B3B30435AD50011BD7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A58E0B4230435AD50011BD7C;
+			remoteInfo = LocationLog;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		A58E0B5D30435D2C0011BD7C /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -22,16 +32,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
-
-/* Begin PBXContainerItemProxy section */
-		A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A58E0B3B30435AD50011BD7C /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A58E0B4230435AD50011BD7C;
-			remoteInfo = LocationLog;
-		};
-/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A51B0AED30D75C42007F9BD6 /* LocationLogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LocationLogTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -198,14 +198,6 @@
 		};
 /* End PBXProject section */
 
-/* Begin PBXTargetDependency section */
-		A51B0AF830D75C42007F9BD6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A58E0B4230435AD50011BD7C /* LocationLog */;
-			targetProxy = A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin PBXResourcesBuildPhase section */
 		A51B0AEB30D75C42007F9BD6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
@@ -239,6 +231,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A51B0AF830D75C42007F9BD6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A58E0B4230435AD50011BD7C /* LocationLog */;
+			targetProxy = A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A51B0AF130D75C42007F9BD6 /* Debug */ = {

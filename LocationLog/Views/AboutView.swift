@@ -13,6 +13,7 @@ struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("allowTimeEditing") private var allowTimeEditing = false
     @AppStorage(MapsApp.storageKey) private var mapsApp: MapsApp = .apple
+    @AppStorage(DeviceIdentity.nameKey) private var deviceName = ""
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -45,6 +46,7 @@ struct AboutView: View {
 
                 // Settings
                 Section {
+                    TextField("Gerätename", text: $deviceName, prompt: Text(UIDevice.current.name))
                     Toggle("Zeiten bearbeiten", isOn: $allowTimeEditing)
                     Picker("Karte öffnen in", selection: $mapsApp) {
                         ForEach(MapsApp.allCases) { app in
@@ -54,7 +56,7 @@ struct AboutView: View {
                 } header: {
                     Text("Einstellungen")
                 } footer: {
-                    Text("Erlaubt es, Ankunft und Abfahrt eines Eintrags nachträglich zu ändern, zum Beispiel wenn eine Abfahrt nicht erkannt wurde. Die Kartenvorschau nutzt immer Apple Karten.")
+                    Text("Erlaubt es, Ankunft und Abfahrt eines Eintrags nachträglich zu ändern, zum Beispiel wenn eine Abfahrt nicht erkannt wurde. Die Kartenvorschau nutzt immer Apple Karten. Der Gerätename erscheint in der Geräteauswahl und gilt für neue Einträge.")
                 }
 
                 // Legal
