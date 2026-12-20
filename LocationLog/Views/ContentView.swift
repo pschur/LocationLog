@@ -15,11 +15,39 @@ struct ContentView: View {
 
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var showingAbout = false
+    @State private var selectedEntryID: UUID?
+    /// Selected device filter; nil shows entries from all devices.
+    @State private var selectedDeviceID: String?
+
+    private static let unassignedDeviceID = "unassigned"
+
+    /// Devices that have recorded entries (entries without device info are grouped separately).
+    private var devices: [(id: String, name: String)] {
+        let grouped = Dictionary(grouping: entries) { $0.deviceID ?? Self.unassignedDeviceID }
+        return grouped.map { id, items in
+            let newest = items.max { ($0.arrivalDate ?? .distantPast) < ($1.arrivalDate ?? .distantPast) }
+            var name = id == Self.unassignedDeviceID ? "Ohne Gerät" : (newest?.deviceName ?? "Unbekanntes Gerät")
+            if id == DeviceIdentity.id { name += " (dieses Gerät)" }
+            return (id: id, name: name)
+        }
+        .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    /// The active filter, ignoring a device that no longer has entries.
+    private var activeDeviceID: String? {
+        guard let selectedDeviceID, devices.contains(where: { $0.id == selectedDeviceID }) else { return nil }
+        return selectedDeviceID
+    }
+
+    private var filteredEntries: [LocationEntry] {
+        guard let activeDeviceID else { return entries }
+        return entries.filter { ($0.deviceID ?? Self.unassignedDeviceID) == activeDeviceID }
+    }
 
     /// Entries with a known arrival date, grouped by calendar day (newest first).
     private var entriesByDay: [(day: Date, entries: [LocationEntry])] {
         let calendar = Calendar.current
-        let validEntries = entries.filter { $0.arrivalDate != nil }
+        let validEntries = filteredEntries.filter { $0.arrivalDate != nil }
         let grouped = Dictionary(grouping: validEntries) { entry in
             calendar.startOfDay(for: entry.arrivalDate!)
         }
@@ -29,9 +57,20 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
+        NavigationSplitView {
+            List(selection: $selectedEntryID) {
                 authorizationBanner
+
+                if devices.count > 1 {
+                    Section {
+                        Picker("Gerät", selection: $selectedDeviceID) {
+                            Text("Alle Geräte").tag(String?.none)
+                            ForEach(devices, id: \.id) { device in
+                                Text(device.name).tag(String?.some(device.id))
+                            }
+                        }
+                    }
+                }
 
                 if entries.isEmpty {
                     ContentUnavailableView(
@@ -44,11 +83,8 @@ struct ContentView: View {
                     ForEach(entriesByDay, id: \.day) { group in
                         Section {
                             ForEach(group.entries) { entry in
-                                NavigationLink {
-                                    LocationEntryDetailView(entry: entry)
-                                } label: {
-                                    LocationEntryRow(entry: entry)
-                                }
+                                LocationEntryRow(entry: entry)
+                                    .tag(entry.id)
                             }
                             .onDelete { offsets in
                                 deleteEntries(offsets, from: group.entries)
@@ -86,6 +122,16 @@ struct ContentView: View {
                 OnboardingView {
                     hasCompletedOnboarding = true
                 }
+            }
+        } detail: {
+            if let entry = entries.first(where: { $0.id == selectedEntryID }) {
+                LocationEntryDetailView(entry: entry)
+            } else {
+                ContentUnavailableView(
+                    "Kein Eintrag ausgewählt",
+                    systemImage: "mappin.and.ellipse",
+                    description: Text("Wähle links einen Eintrag, um Karte und Details zu sehen.")
+                )
             }
         }
     }
@@ -179,6 +225,7 @@ struct ContentView: View {
 
     private func deleteEntries(_ offsets: IndexSet, from group: [LocationEntry]) {
         for index in offsets {
+            if group[index].id == selectedEntryID { selectedEntryID = nil }
             modelContext.delete(group[index])
         }
     }

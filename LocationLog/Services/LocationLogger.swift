@@ -85,7 +85,9 @@ final class LocationLogger: NSObject, CLLocationManagerDelegate {
                 latitude: visit.coordinate.latitude,
                 longitude: visit.coordinate.longitude,
                 horizontalAccuracy: visit.horizontalAccuracy,
-                isOngoing: true
+                isOngoing: true,
+                deviceID: DeviceIdentity.id,
+                deviceName: DeviceIdentity.name
             )
             context.insert(entry)
             try? context.save()
@@ -122,7 +124,9 @@ final class LocationLogger: NSObject, CLLocationManagerDelegate {
                     latitude: visit.coordinate.latitude,
                     longitude: visit.coordinate.longitude,
                     horizontalAccuracy: visit.horizontalAccuracy,
-                    isOngoing: false
+                    isOngoing: false,
+                    deviceID: DeviceIdentity.id,
+                    deviceName: DeviceIdentity.name
                 )
                 context.insert(entry)
                 try? context.save()
@@ -182,7 +186,9 @@ extension LocationLogger {
             latitude: latitude,
             longitude: longitude,
             horizontalAccuracy: accuracy,
-            isOngoing: true
+            isOngoing: true,
+            deviceID: DeviceIdentity.id,
+            deviceName: DeviceIdentity.name
         )
         context.insert(entry)
         try? context.save()
@@ -227,7 +233,9 @@ extension LocationLogger {
         let calendar = Calendar.current
         let now = Date()
         let context = ModelContext(modelContainer)
-        for sample in samples {
+        for (index, sample) in samples.enumerated() {
+            // Every third sample entry comes from a fake second device, to preview the device picker.
+            let fromOtherDevice = index % 3 == 2
             guard
                 let day = calendar.date(byAdding: .day, value: -sample.daysAgo, to: now),
                 let arrival = calendar.date(bySettingHour: sample.startHour,
@@ -243,7 +251,9 @@ extension LocationLogger {
                 longitude: sample.lon,
                 horizontalAccuracy: 20,
                 address: sample.address,
-                isOngoing: ongoing
+                isOngoing: ongoing,
+                deviceID: fromOtherDevice ? "sample-ipad" : DeviceIdentity.id,
+                deviceName: fromOtherDevice ? "iPad (Beispiel)" : DeviceIdentity.name
             ))
         }
         try? context.save()

@@ -73,6 +73,9 @@ struct LocationEntryDetailView: View {
                 if let duration = entry.formattedDuration {
                     LabeledContent("Dauer", value: duration)
                 }
+                if let deviceName = entry.deviceName {
+                    LabeledContent("Gerät", value: deviceName)
+                }
             }
 
             Section("Bemerkung") {
