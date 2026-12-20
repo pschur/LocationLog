@@ -96,6 +96,7 @@ struct ContentView: View {
                     }
                 }
             }
+            .listStyle(.insetGrouped)
             .navigationTitle("Standortprotokoll")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -259,10 +260,12 @@ struct LocationEntryRow: View {
                 if entry.isOngoing {
                     Text("Laufend")
                         .font(.caption2).fontWeight(.semibold)
-                        .foregroundStyle(.green)
+                        // Filled badge: readable on both the normal and the selected (blue) row background,
+                        // without depending on selection state (which caused a color flicker).
+                        .foregroundStyle(.white)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(.green.opacity(0.15), in: Capsule())
+                        .background(.green, in: Capsule())
                 }
             }
             HStack(spacing: 14) {

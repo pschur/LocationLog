@@ -31,11 +31,17 @@ struct LocationEntryDetailView: View {
     @AppStorage("allowTimeEditing") private var allowTimeEditing = false
     @AppStorage(MapsApp.storageKey) private var mapsApp: MapsApp = .apple
     @Environment(\.openURL) private var openURL
+    @State private var cameraPosition: MapCameraPosition
+
+    init(entry: LocationEntry) {
+        self.entry = entry
+        _cameraPosition = State(initialValue: .region(Self.region(for: entry)))
+    }
 
     var body: some View {
         List {
             Section {
-                Map(initialPosition: .region(region)) {
+                Map(position: $cameraPosition) {
                     if entry.horizontalAccuracy > 0 {
                         MapCircle(center: entry.coordinate, radius: entry.horizontalAccuracy)
                             .foregroundStyle(.blue.opacity(0.15))
@@ -45,6 +51,11 @@ struct LocationEntryDetailView: View {
                 }
                 .frame(height: 260)
                 .listRowInsets(EdgeInsets())
+                // The view is reused when another entry is selected (iPad split view):
+                // move the camera instead of rebuilding the map.
+                .onChange(of: entry.id) {
+                    withAnimation { cameraPosition = .region(Self.region(for: entry)) }
+                }
             }
 
             Section {
@@ -132,7 +143,7 @@ struct LocationEntryDetailView: View {
         )
     }
 
-    private var region: MKCoordinateRegion {
+    private static func region(for entry: LocationEntry) -> MKCoordinateRegion {
         MKCoordinateRegion(
             center: entry.coordinate,
             latitudinalMeters: 600,
