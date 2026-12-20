@@ -23,6 +23,16 @@
 		};
 /* End PBXCopyFilesBuildPhase section */
 
+/* Begin PBXContainerItemProxy section */
+		A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A58E0B3B30435AD50011BD7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A58E0B4230435AD50011BD7C;
+			remoteInfo = LocationLog;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		A51B0AED30D75C42007F9BD6 /* LocationLogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LocationLogTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A58E0B4330435AD50011BD7C /* LocationLog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LocationLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -115,6 +125,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				A51B0AF830D75C42007F9BD6 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A51B0AEE30D75C42007F9BD6 /* LocationLogTests */,
@@ -186,6 +197,14 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXTargetDependency section */
+		A51B0AF830D75C42007F9BD6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A58E0B4230435AD50011BD7C /* LocationLog */;
+			targetProxy = A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A51B0AEB30D75C42007F9BD6 /* Resources */ = {
