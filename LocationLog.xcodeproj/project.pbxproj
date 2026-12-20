@@ -23,7 +23,18 @@
 		};
 /* End PBXCopyFilesBuildPhase section */
 
+/* Begin PBXContainerItemProxy section */
+		A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A58E0B3B30435AD50011BD7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A58E0B4230435AD50011BD7C;
+			remoteInfo = LocationLog;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		A51B0AED30D75C42007F9BD6 /* LocationLogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LocationLogTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A58E0B4330435AD50011BD7C /* LocationLog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LocationLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A58E0B5930435D280011BD7C /* CloudKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CloudKit.framework; path = System/Library/Frameworks/CloudKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -39,6 +50,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		A51B0AEE30D75C42007F9BD6 /* LocationLogTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LocationLogTests;
+			sourceTree = "<group>";
+		};
 		A58E0B4530435AD50011BD7C /* LocationLog */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -50,6 +66,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		A51B0AEA30D75C42007F9BD6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A58E0B4030435AD50011BD7C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -65,6 +88,7 @@
 			isa = PBXGroup;
 			children = (
 				A58E0B4530435AD50011BD7C /* LocationLog */,
+				A51B0AEE30D75C42007F9BD6 /* LocationLogTests */,
 				A58E0B5630435D140011BD7C /* Frameworks */,
 				A58E0B4430435AD50011BD7C /* Products */,
 			);
@@ -74,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				A58E0B4330435AD50011BD7C /* LocationLog.app */,
+				A51B0AED30D75C42007F9BD6 /* LocationLogTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -89,6 +114,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		A51B0AEC30D75C42007F9BD6 /* LocationLogTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A51B0AF330D75C42007F9BD6 /* Build configuration list for PBXNativeTarget "LocationLogTests" */;
+			buildPhases = (
+				A51B0AE930D75C42007F9BD6 /* Sources */,
+				A51B0AEA30D75C42007F9BD6 /* Frameworks */,
+				A51B0AEB30D75C42007F9BD6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A51B0AF830D75C42007F9BD6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A51B0AEE30D75C42007F9BD6 /* LocationLogTests */,
+			);
+			name = LocationLogTests;
+			packageProductDependencies = (
+			);
+			productName = LocationLogTests;
+			productReference = A51B0AED30D75C42007F9BD6 /* LocationLogTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		A58E0B4230435AD50011BD7C /* LocationLog */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A58E0B5130435AD70011BD7C /* Build configuration list for PBXNativeTarget "LocationLog" */;
@@ -119,9 +167,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2660;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
+					A51B0AEC30D75C42007F9BD6 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					A58E0B4230435AD50011BD7C = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -142,11 +193,27 @@
 			projectRoot = "";
 			targets = (
 				A58E0B4230435AD50011BD7C /* LocationLog */,
+				A51B0AEC30D75C42007F9BD6 /* LocationLogTests */,
 			);
 		};
 /* End PBXProject section */
 
+/* Begin PBXTargetDependency section */
+		A51B0AF830D75C42007F9BD6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A58E0B4230435AD50011BD7C /* LocationLog */;
+			targetProxy = A51B0AF730D75C42007F9BD6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXResourcesBuildPhase section */
+		A51B0AEB30D75C42007F9BD6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A58E0B4130435AD50011BD7C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -157,6 +224,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A51B0AE930D75C42007F9BD6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A58E0B3F30435AD50011BD7C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -167,6 +241,58 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		A51B0AF130D75C42007F9BD6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 77SQX5SL7A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.pschur.LocationLogTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LocationLog.app/LocationLog";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Debug;
+		};
+		A51B0AF230D75C42007F9BD6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 77SQX5SL7A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.pschur.LocationLogTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LocationLog.app/LocationLog";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Release;
+		};
 		A58E0B5230435AD70011BD7C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -377,6 +503,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		A51B0AF330D75C42007F9BD6 /* Build configuration list for PBXNativeTarget "LocationLogTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A51B0AF130D75C42007F9BD6 /* Debug */,
+				A51B0AF230D75C42007F9BD6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		A58E0B3E30435AD50011BD7C /* Build configuration list for PBXProject "LocationLog" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
