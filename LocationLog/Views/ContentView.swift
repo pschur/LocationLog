@@ -16,6 +16,9 @@ struct ContentView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var showingAbout = false
     @State private var selectedEntryID: UUID?
+    /// Which column is shown in the compact (iPhone) layout.
+    @State private var preferredColumn: NavigationSplitViewColumn = .sidebar
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     /// Selected device filter; nil shows entries from all devices.
     @State private var selectedDeviceID: String?
 
@@ -57,8 +60,8 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: $selectedEntryID) {
+        NavigationSplitView(preferredCompactColumn: $preferredColumn) {
+            List {
                 authorizationBanner
 
                 if devices.count > 1 {
@@ -83,8 +86,19 @@ struct ContentView: View {
                     ForEach(entriesByDay, id: \.day) { group in
                         Section {
                             ForEach(group.entries) { entry in
-                                LocationEntryRow(entry: entry)
-                                    .tag(entry.id)
+                                // Selection is drawn by us (not by List) so the row background and
+                                // its contents change together in one step, without a color flicker.
+                                let isSelected = horizontalSizeClass == .regular && entry.id == selectedEntryID
+                                LocationEntryRow(entry: entry, isSelected: isSelected)
+                                    .contentShape(Rectangle())
+                                    .onTapGesture {
+                                        selectedEntryID = entry.id
+                                        preferredColumn = .detail
+                                    }
+                                    .accessibilityAddTraits(.isButton)
+                                    .listRowBackground(
+                                        isSelected ? Color.accentColor : Color(uiColor: .secondarySystemGroupedBackground)
+                                    )
                             }
                             .onDelete { offsets in
                                 deleteEntries(offsets, from: group.entries)
@@ -100,12 +114,9 @@ struct ContentView: View {
             .navigationTitle("Standortprotokoll")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showingAbout = true
-                    } label: {
-                        Image(systemName: "info.circle")
-                    }
+                // In the split layout (regular width) the info button lives in the detail column.
+                if horizontalSizeClass != .regular {
+                    ToolbarItem(placement: .topBarTrailing) { aboutButton }
                 }
                 #if DEBUG
                 ToolbarItem(placement: .topBarLeading) {
@@ -125,15 +136,30 @@ struct ContentView: View {
                 }
             }
         } detail: {
-            if let entry = entries.first(where: { $0.id == selectedEntryID }) {
-                LocationEntryDetailView(entry: entry)
-            } else {
-                ContentUnavailableView(
-                    "Kein Eintrag ausgewählt",
-                    systemImage: "mappin.and.ellipse",
-                    description: Text("Wähle links einen Eintrag, um Karte und Details zu sehen.")
-                )
+            Group {
+                if let entry = entries.first(where: { $0.id == selectedEntryID }) {
+                    LocationEntryDetailView(entry: entry)
+                } else {
+                    ContentUnavailableView(
+                        "Kein Eintrag ausgewählt",
+                        systemImage: "mappin.and.ellipse",
+                        description: Text("Wähle links einen Eintrag, um Karte und Details zu sehen.")
+                    )
+                }
             }
+            .toolbar {
+                if horizontalSizeClass == .regular {
+                    ToolbarItem(placement: .topBarTrailing) { aboutButton }
+                }
+            }
+        }
+    }
+
+    private var aboutButton: some View {
+        Button {
+            showingAbout = true
+        } label: {
+            Image(systemName: "info.circle")
         }
     }
 
@@ -236,6 +262,8 @@ struct ContentView: View {
 
 struct LocationEntryRow: View {
     let entry: LocationEntry
+    /// True while the row is drawn on the (accent-colored) selection background.
+    var isSelected = false
 
     private static let timeFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -244,44 +272,50 @@ struct LocationEntryRow: View {
         return f
     }()
 
+    private var secondaryColor: Color {
+        isSelected ? Color.white.opacity(0.85) : Color.secondary
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top) {
                 Text(entry.displayTitle)
                     .font(.subheadline).fontWeight(.medium)
                     .lineLimit(2)
+                    .foregroundStyle(isSelected ? Color.white : Color.primary)
                 Spacer(minLength: 8)
                 if let note = entry.note, !note.isEmpty {
                     Image(systemName: "note.text")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(secondaryColor)
                         .accessibilityLabel("Hat eine Bemerkung")
                 }
                 if entry.isOngoing {
                     Text("Laufend")
                         .font(.caption2).fontWeight(.semibold)
-                        // Filled badge: readable on both the normal and the selected (blue) row background,
-                        // without depending on selection state (which caused a color flicker).
-                        .foregroundStyle(.white)
+                        .foregroundStyle(isSelected ? Color.white : Color.green)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(.green, in: Capsule())
+                        .background(
+                            isSelected ? Color.white.opacity(0.25) : Color.green.opacity(0.15),
+                            in: Capsule()
+                        )
                 }
             }
             HStack(spacing: 14) {
                 if let arrival = entry.arrivalDate {
                     Label(Self.timeFormatter.string(from: arrival),
                           systemImage: "arrow.down.to.line")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(secondaryColor)
                 }
                 if let departure = entry.departureDate {
                     Label(Self.timeFormatter.string(from: departure),
                           systemImage: "arrow.up.to.line")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(secondaryColor)
                 }
                 if let dur = entry.formattedDuration {
                     Label(dur, systemImage: "clock")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(secondaryColor)
                 }
             }
         }
