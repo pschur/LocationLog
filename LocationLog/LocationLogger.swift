@@ -204,6 +204,51 @@ extension LocationLogger {
         try? context.save()
     }
 
+    /// Inserts a set of realistic sample entries spread over the last days (Munich).
+    /// Existing entries are kept; the newest sample entry is left ongoing.
+    func importSampleData() {
+        typealias Sample = (daysAgo: Int, startHour: Int, startMinute: Int, minutes: Int,
+                            lat: Double, lon: Double, address: String)
+        let samples: [Sample] = [
+            (0, 8,  5,  25, 48.1374, 11.5755, "Marienplatz, 80331 München"),
+            (0, 9,  0, 240, 48.1503, 11.5806, "Ludwig-Maximilians-Universität, Geschwister-Scholl-Platz 1, 80539 München"),
+            (0, 13, 30, 55, 48.1351, 11.5820, "Viktualienmarkt, 80331 München"),
+            (1, 7, 50,  20, 48.1403, 11.5601, "Hauptbahnhof, Bayerstraße 10A, 80335 München"),
+            (1, 8, 30, 540, 48.1775, 11.5910, "Leopoldstraße 50, 80802 München"),
+            (1, 18, 15, 90, 48.1549, 11.5418, "Olympiapark, Spiridon-Louis-Ring, 80809 München"),
+            (2, 10, 0, 120, 48.1642, 11.6034, "Englischer Garten, 80538 München"),
+            (2, 12, 30, 75, 48.1323, 11.5459, "Theresienwiese, 80339 München"),
+            (2, 19, 0, 150, 48.1298, 11.5755, "Gärtnerplatz, 80469 München"),
+            (3, 9, 15, 300, 48.1775, 11.5910, "Leopoldstraße 50, 80802 München"),
+            (3, 15, 0,  45, 48.1486, 11.5679, "Pinakothek der Moderne, Barer Str. 40, 80333 München"),
+            (4, 11, 0, 180, 48.1117, 11.5497, "Westpark, 81373 München"),
+            (4, 17, 40, 60, 48.1374, 11.5755, "Marienplatz, 80331 München"),
+        ]
+        let calendar = Calendar.current
+        let now = Date()
+        let context = ModelContext(modelContainer)
+        for sample in samples {
+            guard
+                let day = calendar.date(byAdding: .day, value: -sample.daysAgo, to: now),
+                let arrival = calendar.date(bySettingHour: sample.startHour,
+                                            minute: sample.startMinute, second: 0, of: day)
+            else { continue }
+            if arrival > now { continue }
+            let departure = arrival.addingTimeInterval(TimeInterval(sample.minutes * 60))
+            let ongoing = departure > now
+            context.insert(LocationEntry(
+                arrivalDate: arrival,
+                departureDate: ongoing ? nil : departure,
+                latitude: sample.lat,
+                longitude: sample.lon,
+                horizontalAccuracy: 20,
+                address: sample.address,
+                isOngoing: ongoing
+            ))
+        }
+        try? context.save()
+    }
+
     /// Deletes every LocationEntry from the store — useful for resetting test data.
     func clearAllEntries() {
         let context = ModelContext(modelContainer)

@@ -44,7 +44,11 @@ struct ContentView: View {
                     ForEach(entriesByDay, id: \.day) { group in
                         Section {
                             ForEach(group.entries) { entry in
-                                LocationEntryRow(entry: entry)
+                                NavigationLink {
+                                    LocationEntryDetailView(entry: entry)
+                                } label: {
+                                    LocationEntryRow(entry: entry)
+                                }
                             }
                             .onDelete { offsets in
                                 deleteEntries(offsets, from: group.entries)
@@ -150,6 +154,13 @@ struct ContentView: View {
                     Label("Abfahrt simulieren", systemImage: "arrow.up.to.line")
                 }
             }
+            Section("Testdaten") {
+                Button {
+                    logger.importSampleData()
+                } label: {
+                    Label("Beispiel-Log importieren", systemImage: "square.and.arrow.down")
+                }
+            }
             Section {
                 Button(role: .destructive) {
                     logger.clearAllEntries()
@@ -192,6 +203,12 @@ struct LocationEntryRow: View {
                     .font(.subheadline).fontWeight(.medium)
                     .lineLimit(2)
                 Spacer(minLength: 8)
+                if let note = entry.note, !note.isEmpty {
+                    Image(systemName: "note.text")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Hat eine Bemerkung")
+                }
                 if entry.isOngoing {
                     Text("Laufend")
                         .font(.caption2).fontWeight(.semibold)
