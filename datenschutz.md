@@ -9,7 +9,7 @@ Location Log ist eine App für iPhone, die Aufenthalte automatisch erkennt und a
 ## 1. Verantwortlicher
 
 Paul Schur
-E-Mail: [KONTAKT-E-MAIL]
+E-Mail: paul.schur@paul-plus.de
 
 ## 2. Welche Daten verarbeitet die App?
 
