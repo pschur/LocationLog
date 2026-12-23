@@ -5,6 +5,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// Public privacy policy (rendered Markdown from the repository).
 private let privacyPolicyURL = URL(string: "https://github.com/pschur/LocationLog/blob/main/datenschutz.md")!
@@ -14,6 +15,13 @@ struct AboutView: View {
     @AppStorage("allowTimeEditing") private var allowTimeEditing = false
     @AppStorage(MapsApp.storageKey) private var mapsApp: MapsApp = .apple
     @AppStorage(DeviceIdentity.nameKey) private var deviceName = ""
+    @Environment(\.modelContext) private var modelContext
+    /// Number of entries removed by the last cleanup; non-nil shows the result alert.
+    @State private var cleanupResult: Int?
+
+    private var cleanupAlertBinding: Binding<Bool> {
+        Binding(get: { cleanupResult != nil }, set: { if !$0 { cleanupResult = nil } })
+    }
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -59,6 +67,19 @@ struct AboutView: View {
                     Text("Erlaubt es, Ankunft und Abfahrt eines Eintrags nachträglich zu ändern, zum Beispiel wenn eine Abfahrt nicht erkannt wurde. Die Kartenvorschau nutzt immer Apple Karten. Der Gerätename erscheint in der Geräteauswahl und gilt für neue Einträge.")
                 }
 
+                // Maintenance
+                Section {
+                    Button {
+                        cleanupResult = LocationEntry.removeDuplicates(in: modelContext)
+                    } label: {
+                        Label("Doppelte Einträge entfernen", systemImage: "square.on.square.dashed")
+                    }
+                } header: {
+                    Text("Aufräumen")
+                } footer: {
+                    Text("Entfernt Einträge, die auf demselben Gerät doppelt angelegt wurden (gleiche Ankunftszeit und gleicher Ort). Einträge verschiedener Geräte bleiben erhalten.")
+                }
+
                 // Legal
                 Section {
                     Link(destination: privacyPolicyURL) {
@@ -80,6 +101,12 @@ struct AboutView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fertig") { dismiss() }
                 }
+            }
+            .alert("Aufräumen abgeschlossen", isPresented: cleanupAlertBinding) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                let count = cleanupResult ?? 0
+                Text(count == 0 ? "Es wurden keine doppelten Einträge gefunden." : "\(count) doppelte Einträge wurden entfernt.")
             }
         }
     }
